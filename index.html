@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>智慧居家衛教平台</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+
+<body>
+  <header>
+    <h1>智慧居家健康照護系統</h1>
+    <p>健康紀錄 × AI分析 × 知識問答 × 緊急支援</p>
+  </header>
+
+  <!-- 首頁 -->
+  <section id="home-page" class="page">
+    <div class="card-container">
+
+      <!-- 每日紀錄 -->
+      <div class="card">
+        <h2>📊 每日紀錄</h2>
+        <p>輸入你的健康數據</p>
+
+        <button class="main-btn" onclick="showPage('record-page')">
+          輸入健康數據
+        </button>
+
+        <button class="status-btn" id="record-status-btn" disabled>
+          📅 今日尚未紀錄
+        </button>
+
+        <div class="mini-bmi-box">
+          <input type="number" id="home-height" placeholder="身高 cm">
+          <input type="number" id="home-weight" placeholder="體重 kg">
+          <button class="bmi-btn" onclick="calculateHomeBMI()">
+            📏 查看 BMI
+          </button>
+
+<div class="streak-box">
+  🔥 連續紀錄：<strong id="streak-days">0</strong> 天
+</div>
+        </div>
+      </div>
+
+      <!-- AI 分析 -->
+      <div class="card">
+        <h2>🤖 AI 分析</h2>
+        <p>查看健康分數與建議</p>
+
+        <div class="score-circle" onclick="analyze()">
+          <div class="score-inner">
+            <h3 id="circle-score">--</h3>
+            <span>健康分數</span>
+          </div>
+        </div>
+
+        <p class="card-data" id="home-score">📊 健康分數：-- 分</p>
+
+        <button onclick="analyze()">AI 重新分析</button>
+        <button class="chart-btn" onclick="showPage('report-page')">
+          📈 查看AI健檢報告
+        </button>
+        <button class="chart-btn" onclick="showPage('chart-page')">
+          📈 查看健康折線圖
+        </button>
+      </div>
+
+      <!-- 衛教內容 -->
+<div class="card edu-card-home">
+  <div class="edu-card-top">
+    <h2>📚 衛教內容</h2>
+    <p>查看居家照護與健康知識</p>
+
+    <div class="home-main-actions">
+      <button class="edu-entry-btn" onclick="showPage('edu-menu-page')">
+        📖 衛教知識
+        <span>閱讀健康知識</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="edu-card-bottom">
+    <div class="learning-progress-card">
+      <h3>學習進度與積分</h3>
+
+      <p>
+        衛教閱讀：
+        <strong id="read-count">0</strong> /
+        <strong id="total-read-count">12</strong> 篇
+      </p>
+
+      <div class="progress-row">
+        <div class="progress-bar">
+          <div id="learning-progress-fill"></div>
+        </div>
+        <span id="learning-percent">0%</span>
+      </div>
+
+      <div class="learning-stats">
+  <div>
+    <span>我的成就</span>
+    <strong id="learning-badge">🌱 新手學員</strong>
+  </div>
+
+  <div>
+    <span>積分數</span>
+    <strong id="learning-points">0 P</strong>
+  </div>
+</div>
+
+<button class="point-info-btn" onclick="showPointInfo()">
+  ❔ 積分說明
+</button>
+
+    </div>
+  </div>
+</div>
+
+      <!-- SOS 緊急 -->
+      <div class="card sos-card">
+        <h2>🚨 SOS 緊急</h2>
+        <p>快速聯絡醫療資源</p>
+
+        <div class="sos-actions">
+          <button class="danger-btn" onclick="call119()">
+            📞 撥打 119
+          </button>
+
+          <button class="safe-btn" onclick="findHospital()">
+            🏥 附近醫院
+          </button>
+
+          <button class="safe-btn" onclick="findER()">
+            🚑 附近急診
+          </button>
+        </div>
+
+<div class="sos-tip-box">
+  <h3>🚨 緊急提醒</h3>
+  <p>撥打 119，說明地點與症狀。</p>
+  <p>胸痛、喘、意識不清，立即求助。</p>
+</div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 健康紀錄輸入頁 -->
+  <section id="record-page" class="page hidden">
+    <div class="form-card">
+
+      <div class="input-box">
+        <label>身高（cm）</label>
+        <input type="number" id="height" placeholder="例如：160">
+      </div>
+
+      <div class="input-box">
+        <label>體重（kg）</label>
+        <input type="number" id="weight" placeholder="例如：50">
+      </div>
+
+      <div class="input-row">
+        <div class="input-box">
+          <label>收縮壓</label>
+          <input type="number" id="systolic" placeholder="例如：120">
+        </div>
+
+        <div class="input-box">
+          <label>舒張壓</label>
+          <input type="number" id="diastolic" placeholder="例如：80">
+        </div>
+      </div>
+
+      <div class="input-box">
+        <label>脈搏（bpm）</label>
+        <input type="number" id="pulse" placeholder="例如：72">
+      </div>
+
+      <div class="input-row">
+        <div class="input-box">
+          <label>胸圍（cm）</label>
+          <input type="number" id="chest" placeholder="例如：84">
+        </div>
+
+        <div class="input-box">
+          <label>腰圍（cm）</label>
+          <input type="number" id="waist" placeholder="例如：66">
+        </div>
+
+        <div class="input-box">
+          <label>臀圍（cm）</label>
+          <input type="number" id="hip" placeholder="例如：90">
+        </div>
+      </div>
+
+      <div class="mood-area">
+        <label>今天的心情</label>
+
+        <div class="mood-buttons">
+          <button type="button" class="mood-btn active" onclick="selectMood(this)">😊 心情愉悅</button>
+          <button type="button" class="mood-btn" onclick="selectMood(this)">😐 壓力很大</button>
+          <button type="button" class="mood-btn" onclick="selectMood(this)">😣 心情煩躁</button>
+          <button type="button" class="mood-btn" onclick="selectMood(this)">😴 感到疲累</button>
+          <button type="button" class="mood-btn" onclick="selectMood(this)">😢 需要抱抱</button>
+          <button type="button" class="mood-btn" onclick="selectMood(this)">💪 活力滿滿</button>
+          <button type="button" class="mood-btn" onclick="selectMood(this)">😌 放鬆平靜</button>
+          <button type="button" class="mood-btn" onclick="selectMood(this)">😡 有點生氣</button>
+          <button type="button" class="mood-btn" onclick="selectMood(this)">😵 精神不佳</button>
+          <button type="button" class="mood-btn" onclick="selectMood(this)">🥳 開心興奮</button>
+        </div>
+      </div>
+
+      <button class="save-btn" onclick="saveData()">💾 儲存今日紀錄</button>
+      <button class="back-btn" onclick="showPage('home-page')">⬅ 回首頁</button>
+    </div>
+  </section>
+
+  <!-- AI 分析頁 -->
+  <section id="ai-page" class="page hidden">
+    <div class="form-card">
+      <h2>🤖 AI 健康分析</h2>
+
+      <div id="score">尚未計算</div>
+      <div id="advice">請先完成每日紀錄，再開始分析。</div>
+
+      <button onclick="analyze()">📊 開始分析</button>
+      <button class="chart-btn" onclick="showCharts()">📋 查看健檢報告</button>
+      <button class="back-btn" onclick="showPage('home-page')">⬅ 回首頁</button>
+    </div>
+  </section>
+
+  <!-- AI 健檢報告頁 -->
+  <section id="report-page" class="page hidden">
+    <div class="report-card">
+      <h2>📋 AI 健檢報告</h2>
+
+      <p class="report-subtitle">
+        依據今日輸入資料產生初步健康摘要
+      </p>
+
+      <div class="report-section">
+        <h3>一、基本身體數據</h3>
+
+        <p>身高：<span id="report-height">--</span> cm</p>
+        <p>體重：<span id="report-weight">--</span> kg</p>
+        <p>BMI：<span id="report-bmi">--</span></p>
+        <p>腰圍：<span id="report-waist">--</span> cm</p>
+        <p>臀圍：<span id="report-hip">--</span> cm</p>
+        <p>胸圍：<span id="report-chest">--</span> cm</p>
+      </div>
+
+      <div class="report-section">
+        <h3>二、心血管指標</h3>
+
+        <p>收縮壓：<span id="report-sbp">--</span> mmHg</p>
+        <p>舒張壓：<span id="report-dbp">--</span> mmHg</p>
+        <p>血壓：<span id="report-bp">-- / --</span> mmHg（收縮壓 / 舒張壓）</p>
+        <p>脈搏：<span id="report-pulse">--</span> bpm</p>
+      </div>
+
+      <div class="report-section">
+        <h3>三、AI 初步判讀</h3>
+        <p id="report-summary">尚未產生報告</p>
+      </div>
+
+      <div class="report-section">
+        <h3>四、衛教建議</h3>
+
+        <ul id="report-advice">
+          <li>請先完成每日紀錄。</li>
+        </ul>
+      </div>
+
+      <button class="back-btn" onclick="showPage('home-page')">
+        ⬅ 回首頁
+      </button>
+    </div>
+  </section>
+
+  <!-- 衛教內容頁 -->
+
+<section id="edu-menu-page" class="page hidden">
+  <div class="quiz-menu-card">
+    <h2>📚 衛教知識庫</h2>
+    <p>請選擇一個主題閱讀衛教內容。</p>
+
+    <div class="edu-menu-buttons">
+      <button onclick="showEduCategory('firstAid')">
+        🚑 急救處置
+        <span>CPR、AED、異物梗塞、低血糖</span>
+      </button>
+
+      <button onclick="showEduCategory('traumaCare')">
+        🩹 外傷照護
+        <span>燒燙傷、扭傷、毒蛇咬傷、骨折</span>
+      </button>
+
+      <button onclick="showEduCategory('homeCare')">
+        🏠 居家照護
+        <span>傷口、睡眠、居家安全、肺部復原</span>
+      </button>
+
+      <button onclick="showEduCategory('tubeCare')">
+        🥣 管路灌食
+        <span>鼻胃管、管路固定、感染預防</span>
+      </button>
+
+      <button onclick="showEduCategory('postpartum')">
+        🤱 產後照護
+        <span>產後下床、跌倒保護、活動安全</span>
+      </button>
+
+      <button onclick="showEduCategory('chronicCare')">
+        🩺 慢病管理
+        <span>高血壓、糖尿病、腎臟病、心衰竭</span>
+      </button>
+
+      <button onclick="showEduCategory('nutrition')">
+        🍽️ 營養代謝
+        <span>代謝症候群、逆流、貧血飲食</span>
+      </button>
+
+      <button onclick="showEduCategory('neuroWarning')">
+        🧠 腦神經警訊
+        <span>中風、腦震盪、癲癇、意識不清</span>
+      </button>
+
+      <button onclick="showEduCategory('elderCare')">
+        👵 高齡照護
+        <span>跌倒、骨鬆、壓傷、失智預防</span>
+      </button>
+
+      <button onclick="showEduCategory('medication')">
+        💊 用藥安全
+        <span>抗生素、抗凝血藥、多重用藥</span>
+      </button>
+    </div>
+
+    <button class="back-btn" onclick="showPage('home-page')">
+      ⬅ 回首頁
+    </button>
+  </div>
+</section>
+
+
+  <!-- 衛教內容閱讀頁 -->
+<section id="edu-page" class="page hidden">
+  <div class="edu-card">
+    <h2 id="edu-title">📚 衛教內容</h2>
+
+    <p id="edu-subtitle" class="edu-subtitle">
+      請選擇一個衛教分類查看內容。
+    </p>
+
+    <div id="edu-content" class="edu-content">
+      <p>請選擇一個項目查看衛教內容。</p>
+    </div>
+
+    <button class="back-btn" onclick="showPage('edu-menu-page')">
+      ⬅ 回衛教主題
+    </button>
+  </div>
+</section>
+
+  <!-- 健康折線圖頁 -->
+  <section id="chart-page" class="page hidden">
+    <div class="report-card">
+      <h2>📈 健康數值折線圖</h2>
+
+      <div class="metric-buttons">
+        <button onclick="selectMetric('bmi')">BMI</button>
+        <button onclick="selectMetric('systolic')">收縮壓</button>
+        <button onclick="selectMetric('diastolic')">舒張壓</button>
+        <button onclick="selectMetric('pulse')">脈搏</button>
+        <button onclick="selectMetric('chest')">胸圍</button>
+        <button onclick="selectMetric('waist')">腰圍</button>
+        <button onclick="selectMetric('hip')">臀圍</button>
+      </div>
+
+      <div class="chart-buttons">
+        <button onclick="drawMetricLine('today')">今日分析</button>
+        <button onclick="drawMetricLine('month')">本月分析</button>
+      </div>
+
+      <div class="chart-area">
+        <canvas id="health-line" width="700" height="360"></canvas>
+
+        <div id="line-result">
+          請先選擇一個健康數值。
+        </div>
+      </div>
+
+      <button class="back-btn" onclick="showPage('home-page')">
+        ⬅ 回首頁
+      </button>
+    </div>
+  </section>
+
+  <!-- 衛教闖關選單頁 -->
+  <section id="quiz-menu-page" class="page hidden">
+    <div class="quiz-menu-card">
+      <h2>🧠 衛教闖關</h2>
+
+      <p>
+        請選擇一個難度開始挑戰，完成題目後可以累積健康知識。
+      </p>
+
+      <div class="quiz-menu-buttons">
+        <button onclick="startQuiz('easy')">
+          🌱 簡單
+          <span>基本測驗</span>
+        </button>
+
+        <button onclick="startQuiz('medium')">
+          🌿 普通
+          <span>進階測驗</span>
+        </button>
+
+        <button onclick="startQuiz('hard')">
+          🌳 困難
+          <span>後階測驗</span>
+        </button>
+      </div>
+
+      <button class="back-btn" onclick="showPage('home-page')">
+        ⬅ 回首頁
+      </button>
+    </div>
+  </section>
+
+  <!-- 知識問答頁 -->
+  <section id="quiz-page" class="page hidden">
+    <div class="quiz-card">
+      <h2>🧠 知識挑戰</h2>
+
+      <div id="quiz-question"></div>
+
+      <div id="answer-explanation" class="answer-explanation hidden"></div>
+
+      <div class="answer-area">
+        <div id="quiz-options"></div>
+      </div>
+
+      <button class="next-btn" onclick="nextQuestion()">➜</button>
+
+      <button class="home-circle" onclick="showPage('home-page')">
+        先回去<br>首頁一下!
+      </button>
+    </div>
+  </section>
+
+  <!-- 心情彈窗 -->
+  <div id="mood-popup" class="mood-popup hidden">
+    <div class="popup-content">
+      <p id="popup-question"></p>
+
+      <div class="popup-buttons">
+        <button onclick="closeMoodPopup()">關閉</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 祝福語彈窗 -->
+<div id="message-popup" class="mood-popup hidden">
+  <div class="popup-content">
+    <p id="popup-message"></p>
+
+    <button onclick="closeMessagePopup()">
+      關閉
+    </button>
+  </div>
+</div>
+
+  <!-- 緊急健康警示 -->
+  <div id="emergency-popup" class="mood-popup emergency-popup hidden">
+    <div class="popup-content emergency-box">
+      <h3>🚨 危險健康數值</h3>
+
+      <p id="emergency-message">
+        系統偵測到你的健康數值偏離正常範圍。
+      </p>
+
+      <div class="popup-buttons">
+        <button onclick="call119()">
+          🚑 撥打 119
+        </button>
+
+        <button onclick="closeEmergencyPopup()">
+          取消
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 舊版衛教彈窗，保留給原本功能使用 -->
+  <div id="eduModal" class="edu-modal hidden">
+    <div class="edu-content">
+      <button class="close-btn" onclick="closeEdu()">
+        ✕
+      </button>
+
+      <div id="eduText"></div>
+    </div>
+  </div>
+
+
+<div id="point-info-popup" class="mood-popup hidden">
+  <div class="popup-content point-info-box">
+    <button class="point-close-btn" onclick="closePointInfo()">×</button>
+
+    <h3>🏅 積分使用說明</h3>
+
+    <p>
+      透過閱讀衛教內容與完成衛教闖關，可以累積學習積分，
+      幫助你追蹤自己的健康學習進度。
+    </p>
+
+<div class="point-rules">
+  <p>📋 完成每日健康紀錄：<strong>+30 P</strong></p>
+  <p>📖 閱讀一篇衛教內容滿 10 分鐘：<strong>+50 P</strong></p>
+  <p>🧠 完成一次衛教闖關：<strong>+100 P</strong></p>
+  <p>⭐ 答對題目越多，代表健康知識掌握越好</p>
+  <p>🏆 閱讀篇數越多，可解鎖不同學習稱號</p>
+</div>
+
+    <p class="point-note">
+      目前積分為學習鼓勵用途，讓你對日常衛教常識更了解喔。
+    </p>
+
+    <button class="point-main-close" onclick="closePointInfo()">
+      關閉
+    </button>
+  </div>
+</div>
+
+
+</body>
+</html>

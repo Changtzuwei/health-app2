@@ -1,0 +1,3994 @@
+@font-face {
+  font-family: "MyHealthFont";
+  src: url("./CEFFontsCJKMono-Regular.ttf") format("truetype");
+}
+
+* {
+  box-sizing: border-box;
+  font-family: "Microsoft JhengHei", sans-serif;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #d7dee3, #eef2f4);
+}
+
+header {
+  text-align: center;
+  padding: 28px 20px;
+  color: white;
+  background: linear-gradient(135deg, #2e2e2e, #4a4a4a);
+}
+
+header h1 {
+  font-size: 30px;
+  letter-spacing: 2px;
+  margin: 0;
+}
+
+header p {
+  margin-top: 10px;
+  font-size: 15px;
+  opacity: 0.9;
+}
+
+.page {
+  display: none;
+  padding: 30px 20px;
+}
+
+.page:not(.hidden) {
+  display: block;
+}
+
+.card-container{
+
+  display: flex;
+
+  justify-content: center;
+
+  align-items: stretch;
+
+  gap: 18px;
+
+  width: 94%;
+
+  max-width: 1450px;
+
+  margin: 24px auto;
+
+}
+
+.card {
+  background: white;
+
+  width: 210px;
+  min-height: 290px;
+
+  padding: 26px 20px;
+
+  border-radius: 22px;
+
+  text-align: center;
+
+  transition: 0.3s;
+
+  box-shadow: 0 12px 30px rgba(111, 78, 55, 0.15);
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  gap: 10px;
+}
+
+.card:hover {
+  transform: translateY(-8px);
+}
+
+.card h2 {
+  font-size: 20px;
+  margin: 10px 0 6px;
+}
+
+.card p {
+  margin: 4px 0;
+  color: #333;
+}
+
+button {
+  border: none;
+  border-radius: 14px;
+  padding: 12px 20px;
+  background: linear-gradient(135deg, #6c8cff, #8f7bff);
+  color: white;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+}
+
+button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+button:active {
+  transform: scale(0.97);
+}
+
+.main-btn {
+  width: 75%;
+  margin-top: 18px;
+}
+
+.status-btn {
+  width: 75%;
+  background: #b0b0b0;
+  cursor: default;
+  box-shadow: none;
+}
+
+.status-btn.done {
+  background: linear-gradient(135deg, #4caf50, #81c784);
+}
+
+.mini-bmi-box {
+  width: 78%;
+  margin-top: 5px;
+}
+
+.mini-bmi-box input {
+  width: 100%;
+  margin-top: 8px;
+  padding: 9px;
+  border-radius: 10px;
+  border: 1px solid #ccc;
+  text-align: center;
+}
+
+.bmi-btn {
+  width: 100%;
+  margin-top: 10px;
+  background: linear-gradient(135deg, #c2a57a, #a88c62);
+}
+
+.score-circle {
+  width: 130px;
+  height: 130px;
+  border-radius: 50%;
+  background: conic-gradient(#6c8cff 0% 0%, #e5e5e5 0% 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 8px auto;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(108,140,255,0.25);
+}
+
+.score-inner {
+  width: 92px;
+  height: 92px;
+  background: white;
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.score-inner h3 {
+  margin: 0;
+  font-size: 30px;
+  color: #4f5fe8;
+}
+
+.score-inner span {
+  font-size: 12px;
+  color: #555;
+}
+
+.glow-btn {
+  width: 78%;
+  background: linear-gradient(135deg, #1f2b7b, #8f7bff);
+  box-shadow: 0 0 10px #6c8cff, 0 0 20px rgba(108,140,255,0.7);
+}
+
+.glow-btn:hover {
+  box-shadow: 0 0 18px #6c8cff, 0 0 35px rgba(108,140,255,0.9);
+}
+
+.card-data,
+.card-progress,
+.card-tip,
+.card-alert {
+  font-size: 14px;
+  color: #777;
+}
+
+.flip-btn {
+  width: 130px;
+  height: 58px;
+  margin: 22px auto 10px;
+  perspective: 1000px;
+  cursor: pointer;
+}
+
+.flip-inner {
+  width: 100%;
+  height: 100%;
+  transition: transform 0.6s;
+  transform-style: preserve-3d;
+  position: relative;
+}
+
+.flip-btn:hover .flip-inner {
+  transform: rotateY(180deg);
+}
+
+.flip-front,
+.flip-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backface-visibility: hidden;
+  color: white;
+  font-weight: bold;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+
+.flip-front {
+  background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+}
+
+.flip-back {
+  background: linear-gradient(135deg, #a18cd1, #fbc2eb);
+  transform: rotateY(180deg);
+}
+
+.sos-card {
+  cursor: default;
+}
+
+.sos-actions {
+  width: 85%;
+  margin-top: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  align-items: center;
+}
+
+.sos-actions button {
+  width: 100%;
+}
+
+.sos-actions button:first-child {
+  background: linear-gradient(135deg, #ff5f6d, #ff9966);
+}
+
+.sos-actions button:nth-child(2),
+.sos-actions button:nth-child(3) {
+  background: linear-gradient(135deg, #4facfe, #00f2fe);
+}
+
+.input-box {
+  margin: 15px 0;
+}
+
+.input-box label {
+  display: block;
+  margin-bottom: 5px;
+  font-weight: bold;
+}
+
+.input-box input {
+  width: 100%;
+  padding: 10px;
+  border-radius: 10px;
+  border: 1.5px solid #ccc;
+  outline: none;
+  background: white;
+  height: 50px;
+}
+
+.form-card {
+  background: white;
+  width: 90%;
+  max-width: 1200px;
+  margin: 40px auto;
+  padding: 40px;
+  border-radius: 25px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+  text-align: center;
+}
+
+.form-card::before {
+  content: "📝 身體紀錄";
+  display: block;
+  font-size: 24px;
+  font-weight: bold;
+  margin-bottom: 20px;
+}
+
+.mood-area {
+  margin-top: 25px;
+}
+
+.mood-buttons {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 12px;
+  margin-top: 10px;
+  margin-bottom: 25px;
+}
+
+.mood-btn {
+  width: 100%;
+  padding: 12px 6px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #6b4f3b, #9e9e9e);
+}
+
+.mood-btn.active {
+  background: linear-gradient(135deg, #4b3621, #616161);
+  transform: scale(1.05);
+}
+
+.save-btn {
+  background: linear-gradient(135deg, #c2a57a, #a88c62);
+}
+
+.back-btn {
+  background: #aaa;
+}
+
+.back-btn:hover {
+  background: #888;
+}
+
+#score {
+  font-size: 28px;
+  font-weight: bold;
+  margin: 20px 0;
+  color: #333;
+}
+
+#advice {
+  margin-top: 10px;
+  color: #444;
+  line-height: 1.8;
+}
+
+.quiz-card {
+  background: white;
+  width: 90%;
+  max-width: 1100px;
+  margin: 40px auto;
+  padding: 45px;
+  border-radius: 25px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+  text-align: left;
+  position: relative;
+}
+
+.quiz-card h2 {
+  font-size: 28px;
+  margin-bottom: 25px;
+}
+
+#quiz-result {
+  font-weight: bold;
+  font-size: 20px;
+  margin-bottom: 15px;
+}
+
+#quiz-question {
+  font-size: 20px;
+  margin-bottom: 20px;
+}
+
+#quiz-options {
+  background: #e8f6ff;
+  padding: 25px;
+  border-radius: 18px;
+  border-left: 6px solid #86c5e8;
+}
+
+.quiz-option {
+  display: block;
+  width: 100%;
+  margin: 12px 0;
+  padding: 18px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #9fd8ff, #c7b7ff);
+  color: #333;
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.next-btn {
+  position: absolute;
+  right: -25px;
+  bottom: -25px;
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  background: #d0d0d0;
+  color: #333;
+  font-size: 28px;
+}
+
+.home-circle {
+  position: fixed;
+  left: 35px;
+  bottom: 35px;
+  width: 115px;
+  height: 115px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #9fd8ff, #aaa3ff);
+  color: #333;
+  font-weight: bold;
+}
+
+@media (max-width: 900px) {
+  .card {
+    width: 90%;
+  }
+
+  .mood-buttons {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+
+.chart-btn{
+  width: 82%;
+  padding: 18px 20px;
+  border: none;
+  border-radius: 18px;
+
+  background: #9b7b62;
+  color: white;
+
+  font-size: 16px;
+  font-weight: bold;
+
+  cursor: pointer;
+
+  margin-top: 14px;
+
+  box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+
+  transition: 0.3s;
+}
+
+.chart-card {
+  background: white;
+  width: 90%;
+  max-width: 1100px;
+  margin: 40px auto;
+  padding: 40px;
+  border-radius: 24px;
+  box-shadow: 0 8px 18px rgba(0,0,0,0.08);
+  text-align: center;
+}
+
+.chart-box {
+  margin: 25px auto;
+  padding: 20px;
+  border-radius: 18px;
+  background: #f7f8fa;
+}
+
+.chart-box h3 {
+  margin-bottom: 15px;
+}
+
+.chart-box canvas {
+  width: 100%;
+  max-width: 850px;
+  height: 260px;
+  background: white;
+  border-radius: 14px;
+}
+
+
+.chart-box {
+  margin: 30px auto;
+  padding: 25px;
+  border-radius: 18px;
+
+  background: #ffffff;                 /* 白底 */
+  border: 2px solid #dcdcdc;           /* ⭐ 外框加深 */
+  box-shadow: 0 6px 15px rgba(0,0,0,0.08);  /* 微陰影 */
+}
+
+.chart-box h3 {
+  margin-bottom: 15px;
+  color: #444;
+  font-weight: 600;
+}
+.chart-box {
+  background: linear-gradient(145deg, #ffffff, #f3f3f3);
+  border: 2px solid #cfcfcf;
+}
+
+.chart-box {
+  background: #ffffff;
+  border: 2px solid #cfcfcf;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.08);
+}
+
+@font-face {
+  font-family: "MyHealthFont";
+  src: url("./CEFFontsCJKMono-Regular.ttf") format("truetype");
+}
+
+/* ===== 咖啡奶茶色系覆蓋版 ===== */
+
+:root {
+  --coffee-dark: #6f4e37;
+  --coffee: #8b6f5a;
+  --milk-tea: #c9ad8b;
+  --cream: #f4eadc;
+  --paper: #fffaf3;
+  --line: #d8c3aa;
+  --text: #4b382a;
+}
+
+/* 整體背景 */
+body{
+  margin: 0;
+  min-height: 100vh;
+
+  font-family: "MyHealthFont", sans-serif;
+
+  background: linear-gradient(
+    135deg,
+    #efe2d0,
+    #f8f1e8
+  );
+
+  color: #6b4f3b;
+}
+
+/* 上方標題 */
+header {
+  text-align: center;
+  padding: 42px 20px 55px;
+  color: white;
+  background: #6f4e37;
+}
+
+/* 卡片 */
+.card,
+.form-card,
+.quiz-card,
+.chart-card {
+  background: var(--paper);
+  border: 1.5px solid var(--line);
+  box-shadow: 0 8px 20px rgba(111, 78, 55, 0.15);
+}
+
+/* 主要文字 */
+.card h2,
+.form-card h2,
+.quiz-card h2,
+.chart-card h2 {
+  color: var(--text);
+}
+
+.card p,
+.card-data,
+.card-progress,
+.card-tip,
+.card-alert {
+  color: #7a6654;
+}
+
+/* 一般按鈕 */
+button,
+.main-btn,
+.glow-btn,
+.chart-btn,
+.save-btn {
+  background: #8b6f5a;
+  color: #fffaf3;
+  box-shadow: 0 6px 14px rgba(111, 78, 55, 0.2);
+}
+
+button:hover {
+  background: #6f4e37;
+}
+
+/* 今日尚未紀錄 */
+.status-btn {
+  background: #d8c3aa;
+  color: var(--text);
+}
+
+.status-btn.done {
+  background: #8fa27a;
+  color: white;
+}
+
+/* BMI按鈕 */
+.bmi-btn {
+  background: #c9ad8b;
+  color: var(--text);
+}
+
+.bmi-btn:hover {
+  background: #b89570;
+}
+
+/* AI圓形圖 */
+.score-circle {
+  background: conic-gradient(#8b6f5a 0% 0%, #e1d2bf 0% 100%);
+  box-shadow: 0 8px 18px rgba(111, 78, 55, 0.18);
+}
+
+.score-inner h3 {
+  color: #6f4e37;
+}
+
+/* SOS */
+.sos-actions .danger-btn,
+.sos-actions button:first-child {
+  background: #a65f4b;
+  color: white;
+}
+
+.sos-actions .safe-btn,
+.sos-actions button:nth-child(2),
+.sos-actions button:nth-child(3) {
+  background: #7c9a9a;
+  color: white;
+}
+
+/* 輸入框 */
+input,
+.mini-bmi-box input,
+.input-box input {
+  background: #fffaf3;
+  border: 1.5px solid #d8c3aa;
+  color: var(--text);
+}
+
+/* 心情按鈕 */
+.mood-btn {
+  background: #c9ad8b;
+  color: var(--text);
+}
+
+.mood-btn.active {
+  background: #6f4e37;
+  color: white;
+}
+
+/* 圖表卡片 */
+.chart-box {
+  background: #fffaf3;
+  border: 2px solid #d8c3aa;
+  box-shadow: 0 6px 15px rgba(111, 78, 55, 0.12);
+}
+
+/* 問答選項 */
+.quiz-option {
+  background: #eadbc8;
+  color: var(--text);
+}
+
+#quiz-options {
+  background: #f8f1e8;
+  border-left: 6px solid #8b6f5a;
+}
+
+/* 回首頁 */
+.back-btn,
+.home-circle,
+.next-btn {
+  background: #d8c3aa;
+  color: var(--text);
+}
+
+
+.quiz-levels {
+
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: center;
+
+  gap: 16px;
+
+  margin-top: 22px;
+
+  width: 100%;
+}
+
+.level-btn {
+  padding: 10px 16px;
+  border-radius: 20px;
+  border: none;
+  background: #8b6f5a;
+  color: white;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.level-btn:hover {
+  background: #6f4e37;
+}
+
+/* ===== 整體縮小版（關鍵） ===== */
+.container {
+  transform: scale(0.88);
+  transform-origin: top center;
+}
+
+.report-card{
+  width: 90%;
+  max-width: 850px;
+  margin: 40px auto;
+  background: #fffaf5;
+  border-radius: 28px;
+  padding: 35px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+}
+
+.report-subtitle{
+  color: #8a6d57;
+  margin-bottom: 28px;
+}
+
+.report-section{
+  margin-bottom: 28px;
+  padding: 20px;
+  border-radius: 18px;
+  background: #f7efe6;
+}
+
+.report-section h3{
+  color: #7a563d;
+  margin-bottom: 15px;
+}
+
+.report-section p{
+  margin: 10px 0;
+  font-size: 17px;
+  color: #5c4635;
+}
+
+.report-section ul{
+  padding-left: 20px;
+}
+
+.report-section li{
+  margin-bottom: 10px;
+  color: #5c4635;
+}
+
+/* ===== 首頁卡片縮小高度 ===== */
+.card {
+  width: 200px;
+  min-height: 250px;
+  padding: 16px 14px;
+  gap: 5px;
+}
+
+.card h2 {
+  font-size: 24px;
+  margin: 6px 0 4px;
+}
+
+.card p {
+  font-size: 14px;
+}
+
+button {
+  padding: 10px 16px;
+  font-size: 14px;
+}
+
+.score-circle {
+  width: 110px;
+  height: 110px;
+}
+
+.score-inner {
+  width: 78px;
+  height: 78px;
+}
+
+.score-inner h3 {
+  font-size: 24px;
+}
+
+.mini-bmi-box input {
+  height: 38px;
+  padding: 7px;
+}
+
+.chart-btn {
+  padding: 12px 14px;
+  width: 82%;
+}
+
+.card-container {
+  margin-top: 8px;
+  gap: 12px;
+}
+
+#home-page{
+
+  transform: scale(0.88);
+
+  transform-origin: top center;
+
+}
+
+header {
+  padding: 18px 20px;
+}
+
+.card-container {
+  max-width: 1120px;
+}
+
+.card {
+  width: 235px;
+}
+
+
+
+.mood-popup{
+  position: fixed;
+  inset: 0;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  background: linear-gradient(
+    135deg,
+    rgba(201, 173, 139, 0.28),
+    rgba(220, 220, 220, 0.22)
+  );
+
+  backdrop-filter: blur(3px);
+
+  z-index: 999;
+}
+
+.hidden{
+  display: none;
+}
+
+.popup-content{
+  width: 520px;
+  max-width: 90%;
+
+  padding: 45px 40px;
+
+  border-radius: 30px;
+
+  background: #f8f3ed;
+
+  border: 2px solid #dcc3a5;
+
+  text-align: center;
+
+  box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+}
+
+.popup-content p{
+  color: #6b4f3b;
+  line-height: 1.8;
+  font-size: 18px;
+}
+
+.popup-content h3{
+  color: #7a563d;
+}
+
+.popup-buttons{
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.popup-buttons button,
+.popup-content button{
+
+  background: #8b6f5a;
+  color: white;
+
+  border: none;
+
+  padding: 10px 20px;
+
+  border-radius: 14px;
+
+  cursor: pointer;
+}
+
+@keyframes popupShow{
+
+  from{
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to{
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+}
+
+
+/* 危險警示專用 popup */
+
+.emergency-popup .popup-content{
+  background: linear-gradient(
+    135deg,
+    #fff5f5,
+    #ffe0e0
+  );
+
+  border: 3px solid #ff6b6b;
+
+  box-shadow:
+    0 0 25px rgba(255, 80, 80, 0.35);
+
+  animation: emergencyShake 0.5s ease;
+}
+
+/* 標題 */
+
+.emergency-popup h3{
+  color: #c62828;
+}
+
+/* 內容文字 */
+
+.emergency-popup p{
+  color: #7a2d2d;
+  font-weight: 600;
+}
+
+/* 撥打119按鈕 */
+
+.emergency-popup .danger-btn{
+  background: linear-gradient(
+    135deg,
+    #ff5f5f,
+    #d62828
+  );
+
+  color: white;
+}
+
+/* 取消按鈕 */
+
+.emergency-popup .cancel-btn{
+  background: #c7b7a6;
+  color: white;
+}
+
+/* 小動畫 */
+
+@keyframes emergencyShake{
+
+  0%{
+    transform: scale(0.95);
+  }
+
+  50%{
+    transform: scale(1.02);
+  }
+
+  100%{
+    transform: scale(1);
+  }
+
+}
+
+#popup-message{
+  font-size: 18px;
+  line-height: 2;
+  color: #7a5a44;
+
+  word-break: keep-all;
+  white-space: normal;
+
+  max-width: 420px;
+  margin: 0 auto;
+}
+
+.metric-buttons,
+.chart-buttons{
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin: 18px 0;
+}
+
+.metric-buttons button,
+.chart-buttons button{
+  background: #8b6f5a;
+  color: white;
+  border-radius: 16px;
+  padding: 10px 18px;
+}
+
+#health-pie{
+  display: block;
+  margin: 20px auto;
+  max-width: 320px;
+}
+
+#pie-result{
+  text-align: center;
+  color: #6b4d38;
+  font-size: 18px;
+  line-height: 2;
+}
+
+/* ===== 圓餅圖頁面 ===== */
+
+#chart-page .report-card{
+  width: 96%;
+  max-width: 1450px;
+  min-height: 720px;
+
+  margin: 25px auto;
+
+  padding: 35px 40px;
+}
+
+/* 指標按鈕 */
+
+.metric-buttons{
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+
+  margin-top: 25px;
+}
+
+.metric-buttons button{
+
+  padding: 16px 10px;
+
+  border-radius: 18px;
+
+  background: #c9ad8b;
+
+  color: #5c4635;
+
+  font-weight: bold;
+
+  font-size: 15px;
+
+  transition: 0.25s;
+}
+
+.metric-buttons button:hover{
+  background: #8b6f5a;
+  color: white;
+}
+
+/* 今日分析 / 本月分析 */
+
+.chart-buttons{
+  display: flex;
+  justify-content: center;
+  gap: 18px;
+
+  margin-top: 28px;
+}
+
+.chart-buttons button{
+
+  width: 180px;
+
+  padding: 14px;
+
+  border-radius: 16px;
+
+  background: #8b6f5a;
+
+  color: white;
+
+  font-size: 16px;
+
+  font-weight: bold;
+}
+
+/* 圓餅圖區 */
+
+.chart-area{
+
+  margin-top: 35px;
+
+  padding: 35px;
+
+  border-radius: 24px;
+
+  background: #f8f1e8;
+
+  border: 2px solid #dcc3a5;
+
+  text-align: center;
+}
+
+#health-pie{
+
+  width: 320px;
+  height: 320px;
+
+  margin: 0 auto 25px;
+
+  display: block;
+}
+
+/* 分析結果 */
+
+#pie-result{
+
+  font-size: 18px;
+
+  line-height: 1.8;
+
+  color: #6b4f3b;
+
+  font-weight: 600;
+}
+
+body {
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+
+
+.chart-area{
+  width: 100%;
+  min-height: 430px;
+
+  padding: 30px;
+
+  border-radius: 26px;
+
+  background: #fffaf5;
+
+  border: 2px solid #d8c3aa;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.metric-buttons{
+  display: grid;
+
+  grid-template-columns: repeat(4, 1fr);
+
+  width: 100%;
+
+  gap: 18px;
+
+  margin-top: 28px;
+}
+
+.metric-buttons button{
+  width: 100%;
+  height: 68px;
+
+  font-size: 20px;
+
+  border-radius: 22px;
+}
+
+
+/* ===== 最終修正版：首頁與圓餅圖頁面 ===== */
+
+/* 允許上下滑動，避免頁面卡住 */
+body {
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+/* 上方標題區 */
+header {
+  text-align: center;
+  padding: 28px 20px 34px;
+  color: #fffaf3;
+  background: #6f4e37;
+}
+
+header h1 {
+  font-size: 36px;
+  letter-spacing: 3px;
+  margin: 0;
+}
+
+header p {
+  margin-top: 10px;
+  font-size: 17px;
+  opacity: 0.9;
+}
+
+/* 首頁五張卡片：等寬、填滿版面 */
+#home-page {
+  padding: 28px 24px;
+}
+
+#home-page .card-container {
+  width: 100%;
+  max-width: 1450px;
+  margin: 28px auto 0;
+  padding: 0 20px;
+
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 22px;
+}
+
+#home-page .card {
+  width: 100%;
+  min-height: 420px;
+  padding: 28px 22px;
+  border-radius: 24px;
+}
+
+#home-page .card h2 {
+  font-size: 28px;
+}
+
+#home-page .card p {
+  font-size: 16px;
+}
+
+/* 手機版：自動變成一欄，避免擠在一起 */
+@media (max-width: 900px) {
+  #home-page .card-container {
+    grid-template-columns: 1fr;
+    max-width: 420px;
+  }
+}
+
+/* 圓餅圖頁面：整體變寬、但高度不要過大 */
+#chart-page {
+  padding: 24px 28px;
+}
+
+#chart-page .report-card {
+  width: 96%;
+  max-width: 1500px;
+  min-height: auto;
+  margin: 22px auto;
+  padding: 34px 42px 28px;
+  border-radius: 30px;
+}
+
+#chart-page .report-card h2 {
+  font-size: 28px;
+  margin-bottom: 28px;
+}
+
+/* 健康數值按鈕：更寬、更平均 */
+#chart-page .metric-buttons {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  width: 100%;
+  gap: 18px;
+  margin: 0 auto 28px;
+}
+
+#chart-page .metric-buttons button {
+  width: 100%;
+  height: 58px;
+  padding: 0;
+  border-radius: 18px;
+  background: #c9ad8b;
+  color: #5c4635;
+  font-size: 18px;
+  font-weight: bold;
+}
+
+#chart-page .metric-buttons button:hover {
+  background: #8b6f5a;
+  color: white;
+}
+
+/* 今日分析 / 本月分析按鈕 */
+#chart-page .chart-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 22px;
+  margin: 8px 0 28px;
+}
+
+#chart-page .chart-buttons button {
+  width: 190px;
+  height: 54px;
+  padding: 0;
+  border-radius: 16px;
+  background: #8b6f5a;
+  color: white;
+  font-size: 17px;
+  font-weight: bold;
+}
+
+/* 圓餅圖顯示區：寬一點、矮一點 */
+#chart-page .chart-area {
+  width: 100%;
+  min-height: 330px;
+  padding: 24px 30px;
+  border-radius: 26px;
+  background: #fffaf5;
+  border: 2px solid #d8c3aa;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+/* 圓餅圖縮小 */
+#chart-page #health-pie {
+  width: 220px;
+  height: 220px;
+  max-width: 220px;
+  margin: 0 auto 16px;
+  display: block;
+}
+
+#chart-page #pie-result {
+  text-align: center;
+  color: #6b4d38;
+  font-size: 17px;
+  line-height: 1.8;
+  font-weight: 600;
+}
+
+#chart-page .back-btn {
+  margin-top: 12px;
+}
+
+.edu-buttons {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  margin: 25px 0;
+}
+
+.edu-buttons button {
+  background: #c9ad8b;
+  color: #4b382a;
+  border-radius: 18px;
+  padding: 16px 10px;
+  font-weight: bold;
+}
+
+.edu-buttons button:hover {
+  background: #8b6f5a;
+  color: white;
+}
+
+.edu-result {
+  margin-top: 25px;
+  padding: 25px;
+  border-radius: 20px;
+  background: #f7efe6;
+  border: 2px solid #d8c3aa;
+  color: #5c4635;
+  font-size: 18px;
+  line-height: 1.9;
+  text-align: left;
+}
+
+.home-edu-buttons{
+  display:grid;
+  grid-template-columns: repeat(2,1fr);
+  gap:10px;
+  margin-top:20px;
+}
+
+.home-edu-buttons button{
+  background:#ccb08a;
+  border:none;
+  border-radius:16px;
+  padding:12px 8px;
+  color:#4d3827;
+  font-weight:bold;
+  font-size:15px;
+  cursor:pointer;
+  transition:0.2s;
+}
+
+.home-edu-buttons button:hover{
+  background:#8f6d57;
+  color:white;
+}
+
+.edu-enter-btn{
+  margin-top:18px;
+}
+
+/* ===== 首頁衛教按鈕：長條版、卡其色系、不重複 ===== */
+
+.home-edu-buttons{
+  width: 88%;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.home-edu-buttons button{
+  width: 100%;
+  height: 48px;
+  border-radius: 18px;
+  color: #fffaf3;
+  font-weight: bold;
+  font-size: 16px;
+  box-shadow: 0 8px 18px rgba(111, 78, 55, 0.18);
+}
+
+/* 每個衛教按鈕不同卡其色 */
+.home-edu-buttons button:nth-child(1){ background:#b8926a; }
+.home-edu-buttons button:nth-child(2){ background:#c5a47a; }
+.home-edu-buttons button:nth-child(3){ background:#a98561; }
+.home-edu-buttons button:nth-child(4){ background:#d0b287; }
+.home-edu-buttons button:nth-child(5){ background:#96745a; }
+.home-edu-buttons button:nth-child(6){ background:#bfa17b; }
+.home-edu-buttons button:nth-child(7){ background:#8f6d57; }
+.home-edu-buttons button:nth-child(8){ background:#d8bd91; }
+.home-edu-buttons button:nth-child(9){ background:#7f654f; }
+
+.home-edu-buttons button:hover{
+  transform: translateY(-3px);
+  filter: brightness(0.92);
+}
+
+/* SOS 三個按鈕也不要重複 */
+.sos-actions .danger-btn{
+  background:#a65f4b !important;
+}
+
+.sos-actions .safe-btn:nth-child(2){
+  background:#7c9a9a !important;
+}
+
+.sos-actions .safe-btn:nth-child(3){
+  background:#6f8d85 !important;
+}
+
+.ambulance-img{
+  width: 88%;
+  margin-top: 28px;
+  border-radius: 20px;
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+}
+
+.disabled-btn{
+
+  width: 82%;
+
+  height: 62px;
+
+  border-radius: 20px;
+
+  display: flex;
+
+  flex-direction: column;
+
+  justify-content: center;
+
+  align-items: center;
+
+  text-align: center;
+
+  background: linear-gradient(
+    135deg,
+    #b89a7c,
+    #9c7d63
+  );
+
+  color: white;
+
+  border: none;
+
+  font-weight: bold;
+
+  box-shadow: 0 8px 18px rgba(0,0,0,0.12);
+
+  opacity: 0.85;
+
+  pointer-events: none;
+
+  line-height: 1.3;
+}
+
+.disabled-btn span{
+
+  font-size: 11px;
+
+  margin-top: 4px;
+
+  opacity: 0.9;
+}
+
+.edu-modal{
+
+  position: fixed;
+
+  inset: 0;
+
+  background: rgba(0,0,0,0.45);
+
+  display: flex;
+
+  justify-content: center;
+
+  align-items: center;
+
+  z-index: 999;
+}
+
+.edu-content{
+
+  width: 88%;
+
+  max-width: 900px;
+
+  max-height: 85vh;
+
+  overflow-y: auto;
+
+  background: #f9f6f1;
+
+  border-radius: 30px;
+
+  padding: 40px;
+
+  box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+
+  position: relative;
+}
+
+.close-btn{
+
+  position: absolute;
+
+  top: 18px;
+
+  right: 20px;
+
+  border: none;
+
+  background: #b37a63;
+
+  color: white;
+
+  width: 42px;
+
+  height: 42px;
+
+  border-radius: 50%;
+
+  cursor: pointer;
+
+  font-size: 18px;
+}
+
+.edu-title{
+
+  font-size: 34px;
+
+  font-weight: bold;
+
+  color: #6f4e37;
+
+  margin-bottom: 22px;
+}
+
+.edu-section{
+
+  margin-bottom: 30px;
+}
+
+.edu-section h3{
+
+  color: #8b6f5a;
+
+  margin-bottom: 12px;
+}
+
+.edu-section p,
+.edu-section li{
+
+  line-height: 2;
+
+  color: #5c4b3f;
+}
+
+.edu-highlight{
+
+  background: #efe2d0;
+
+  padding: 18px;
+
+  border-radius: 18px;
+
+  margin-top: 18px;
+}
+
+.edu-modal{
+
+  position: fixed;
+
+  inset: 0;
+
+  background: rgba(0,0,0,0.45);
+
+  display: flex;
+
+  justify-content: center;
+
+  align-items: center;
+
+  z-index: 999;
+}
+
+.edu-content{
+
+  width: 88%;
+
+  max-width: 900px;
+
+  max-height: 85vh;
+
+  overflow-y: auto;
+
+  background: #f9f6f1;
+
+  border-radius: 30px;
+
+  padding: 40px;
+
+  box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+
+  position: relative;
+}
+
+.close-btn{
+
+  position: absolute;
+
+  top: 18px;
+
+  right: 20px;
+
+  border: none;
+
+  background: #b37a63;
+
+  color: white;
+
+  width: 42px;
+
+  height: 42px;
+
+  border-radius: 50%;
+
+  cursor: pointer;
+
+  font-size: 18px;
+}
+
+.edu-title{
+
+  font-size: 34px;
+
+  font-weight: bold;
+
+  color: #6f4e37;
+
+  margin-bottom: 22px;
+}
+
+.edu-section{
+
+  margin-bottom: 30px;
+}
+
+.edu-section h3{
+
+  color: #8b6f5a;
+
+  margin-bottom: 12px;
+}
+
+.edu-section p,
+.edu-section li{
+
+  line-height: 2;
+
+  color: #5c4b3f;
+}
+
+.edu-highlight{
+
+  background: #efe2d0;
+
+  padding: 18px;
+
+  border-radius: 18px;
+
+  margin-top: 18px;
+}
+
+.hidden{
+  display:none;
+}
+
+
+#edu-page .back-btn {
+  margin-left: -10px;
+  margin-top: 35px;
+  display: block;
+  width: 125px;
+}
+
+#health-line {
+  display: block;
+  width: 100%;
+  max-width: 700px;
+  height: 360px;
+  margin: 20px auto;
+  background: #fffaf5;
+  border-radius: 18px;
+  border: 2px solid #d8c3aa;
+}
+
+#line-result {
+  text-align: center;
+  color: #6b4d38;
+  font-size: 18px;
+  line-height: 2;
+  font-weight: 600;
+}
+
+.quiz-option.correct-answer {
+  background: #dfeadf !important;
+  color: #2f5f2f !important;
+  font-weight: bold;
+  border: 2px solid #b8d3b8;
+}
+
+.quiz-option.selected-correct {
+  background: #9fc49f !important;
+  color: #1f3d1f !important;
+  font-weight: bold;
+  border: 2px solid #6e9f6e;
+}
+
+.quiz-option.selected-wrong {
+  background: #d7b3b3 !important;
+  color: #5a2020 !important;
+  font-weight: bold;
+  border: 2px solid #b98585;
+}
+
+.quiz-option:disabled {
+  cursor: not-allowed;
+  opacity: 1;
+}
+
+
+.edu-card {
+  max-width: 1000px;
+  margin: 0 auto;
+  background: rgba(255, 255, 255, 0.94);
+  border-radius: 28px;
+  padding: 36px 44px;
+  box-shadow: 0 16px 38px rgba(0, 0, 0, 0.12);
+  position: relative;
+}
+
+.edu-card h2 {
+  font-size: 32px;
+  color: #3f362f;
+  margin-bottom: 10px;
+}
+
+.edu-subtitle {
+  color: #7a6b60;
+  font-size: 18px;
+  line-height: 1.7;
+  margin-bottom: 28px;
+}
+
+.edu-content {
+  display: grid;
+  gap: 18px;
+}
+
+.edu-section {
+  background: transparent;
+  border-left: none;
+  border-bottom: 1px solid #d8c7b5;
+  border-radius: 0;
+  padding: 22px 4px;
+  box-shadow: none;
+}
+
+.edu-section:last-child {
+  border-bottom: none;
+}
+
+.edu-card {
+  box-shadow: none;
+}
+
+.edu-section h3 {
+  margin: 0 0 10px;
+  color: #4a3b2f;
+  font-size: 22px;
+}
+
+.edu-section p {
+  margin: 0;
+  color: #4a4037;
+  font-size: 17px;
+  line-height: 1.9;
+}
+
+/* ===== 衛教內容頁：單層、加寬 ===== */
+
+#edu-page {
+  padding: 30px 40px;
+}
+
+.edu-card {
+  width: 100%;
+  max-width: 1350px;
+  margin: 0 auto;
+  background: transparent;
+  box-shadow: none;
+  border-radius: 0;
+  padding: 20px 40px 80px;
+}
+
+.edu-content {
+  width: 100%;
+  max-width: none;
+  background: transparent;
+  box-shadow: none;
+  border-radius: 0;
+  padding: 0;
+  margin-top: 24px;
+}
+
+.edu-section {
+  width: 100%;
+  background: transparent;
+  box-shadow: none;
+  border-radius: 0;
+  border-left: none;
+  border-bottom: 1px solid #d8c7b5;
+  padding: 28px 0;
+}
+
+.edu-section:last-child {
+  border-bottom: none;
+}
+
+.edu-section h3 {
+  font-size: 24px;
+  margin-bottom: 14px;
+  color: #3f362f;
+}
+
+.edu-section p {
+  font-size: 18px;
+  line-height: 2;
+  color: #4a4037;
+}
+
+/* 拿掉衛教內容頁的內層捲軸 */
+#edu-page,
+#edu-page .edu-card,
+#edu-page .edu-content {
+  overflow: visible !important;
+  max-height: none !important;
+  height: auto !important;
+}
+
+/* ===== 衛教內容頁：單層但不單調 ===== */
+
+#edu-page {
+  padding: 42px 60px;
+  background: linear-gradient(135deg, #f4ecdf, #fff8ec);
+}
+
+.edu-card {
+  width: 100%;
+  max-width: 1250px;
+  margin: 0 auto;
+  background: transparent;
+  box-shadow: none;
+  border-radius: 0;
+  padding: 10px 20px 90px;
+}
+
+.edu-card h2 {
+  font-size: 34px;
+  color: #3f362f;
+  margin-bottom: 12px;
+  letter-spacing: 1px;
+}
+
+.edu-subtitle {
+  color: #7a6b60;
+  font-size: 18px;
+  line-height: 1.8;
+  margin-bottom: 34px;
+}
+
+.edu-content {
+  display: grid;
+  gap: 22px;
+  width: 100%;
+  background: transparent;
+  box-shadow: none;
+  border-radius: 0;
+  padding: 0;
+  overflow: visible !important;
+  max-height: none !important;
+}
+
+.edu-section {
+  position: relative;
+  background: rgba(255, 255, 255, 0.55);
+  border: 1px solid rgba(185, 155, 117, 0.25);
+  border-left: 8px solid #b99b75;
+  border-radius: 20px;
+  padding: 26px 30px 26px 36px;
+  box-shadow: 0 8px 22px rgba(105, 80, 50, 0.08);
+}
+
+.edu-section::before {
+  content: "";
+  position: absolute;
+  left: -17px;
+  top: 28px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #b99b75;
+  border: 5px solid #f8efe2;
+}
+
+.edu-section h3 {
+  margin: 0 0 12px;
+  color: #3f362f;
+  font-size: 24px;
+  font-weight: 800;
+}
+
+.edu-section p {
+  margin: 0;
+  color: #4a4037;
+  font-size: 18px;
+  line-height: 2;
+  letter-spacing: 0.5px;
+}
+
+.edu-section:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(105, 80, 50, 0.12);
+  transition: 0.25s ease;
+}
+
+
+/* ===== 衛教內容頁：圖片卡片版 ===== */
+
+#edu-page {
+  padding: 42px 60px;
+  background: linear-gradient(135deg, #f4ecdf, #fff8ec);
+}
+
+.edu-card {
+  width: 100%;
+  max-width: 1300px;
+  margin: 0 auto;
+  background: transparent;
+  box-shadow: none;
+  border-radius: 0;
+  padding: 10px 20px 90px;
+}
+
+.edu-card h2 {
+  font-size: 34px;
+  color: #3f362f;
+  margin-bottom: 12px;
+  letter-spacing: 1px;
+}
+
+.edu-subtitle {
+  color: #7a6b60;
+  font-size: 18px;
+  line-height: 1.8;
+  margin-bottom: 34px;
+}
+
+.edu-content {
+  display: grid;
+  gap: 22px;
+  width: 100%;
+  background: transparent;
+  box-shadow: none;
+  border-radius: 0;
+  padding: 0;
+  overflow: visible !important;
+  max-height: none !important;
+  height: auto !important;
+}
+
+.edu-section {
+  display: grid;
+  grid-template-columns: 180px 1fr;
+  gap: 28px;
+  align-items: center;
+
+  background: rgba(255, 255, 255, 0.62);
+  border: 1px solid rgba(185, 155, 117, 0.25);
+  border-left: 8px solid #b99b75;
+  border-radius: 22px;
+  padding: 26px 32px;
+  box-shadow: 0 8px 22px rgba(105, 80, 50, 0.08);
+}
+
+.edu-image-box {
+  width: 160px;
+  height: 120px;
+  border-radius: 20px;
+  background: linear-gradient(135deg, #f7dfc2, #fff7ec);
+  border: 2px solid rgba(185, 155, 117, 0.35);
+  box-shadow: 0 10px 22px rgba(105, 80, 50, 0.12);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.edu-image-box span {
+  font-size: 58px;
+}
+
+.edu-text-box h3 {
+  margin: 0 0 12px;
+  color: #3f362f;
+  font-size: 24px;
+  font-weight: 800;
+}
+
+.edu-text-box p {
+  margin: 0;
+  color: #4a4037;
+  font-size: 18px;
+  line-height: 2;
+  letter-spacing: 0.5px;
+}
+
+.edu-section:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(105, 80, 50, 0.12);
+  transition: 0.25s ease;
+}
+
+#edu-page,
+#edu-page .edu-card,
+#edu-page .edu-content {
+  overflow: visible !important;
+  max-height: none !important;
+  height: auto !important;
+}
+
+@media (max-width: 768px) {
+  #edu-page {
+    padding: 28px 20px;
+  }
+
+  .edu-section {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .edu-image-box {
+    width: 100%;
+    height: 100px;
+  }
+
+  .edu-image-box span {
+    font-size: 46px;
+  }
+}
+
+#edu-page {
+  padding: 42px 60px;
+  background: linear-gradient(135deg, #f4ecdf, #fff8ec);
+}
+
+.edu-card {
+  width: 100%;
+  max-width: 1300px;
+  margin: 0 auto;
+  background: transparent;
+  box-shadow: none;
+  border-radius: 0;
+  padding: 10px 20px 90px;
+}
+
+.edu-subtitle {
+  color: #7a6b60;
+  font-size: 18px;
+  line-height: 1.8;
+  margin-bottom: 34px;
+}
+
+.edu-content {
+  display: grid;
+  gap: 24px;
+  width: 100%;
+  padding: 0;
+  overflow: visible !important;
+  max-height: none !important;
+  height: auto !important;
+}
+
+.edu-section {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 28px;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.62);
+  border: 1px solid rgba(185, 155, 117, 0.25);
+  border-left: 8px solid #b99b75;
+  border-radius: 22px;
+  padding: 26px 32px;
+  box-shadow: 0 8px 22px rgba(105, 80, 50, 0.08);
+}
+
+.edu-image-box {
+  width: 220px;
+  height: 150px;
+  border-radius: 18px;
+  overflow: hidden;
+  background: #eee;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+}
+
+.edu-image-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.edu-text-box h3 {
+  margin: 0 0 12px;
+  color: #3f362f;
+  font-size: 24px;
+  font-weight: 800;
+}
+
+.edu-text-box p {
+  margin: 0;
+  color: #4a4037;
+  font-size: 18px;
+  line-height: 2;
+}
+
+@media (max-width: 768px) {
+  #edu-page {
+    padding: 24px 16px;
+  }
+
+  .edu-section {
+    grid-template-columns: 1fr;
+  }
+
+  .edu-image-box {
+    width: 100%;
+    height: 180px;
+  }
+}
+
+.ambulance-img {
+  display: block;
+  width: 90%;
+  max-width: 250px;
+  margin: 30px auto 0;
+  border-radius: 22px;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.12);
+}
+
+
+.card-section-title {
+  margin: 22px 0 12px;
+  color: #4a4037;
+  font-size: 20px;
+  text-align: center;
+}
+
+.in-edu-card {
+  display: grid;
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.in-edu-card .level-btn {
+  width: 78%;
+  margin: 0 auto;
+  min-height: 54px;
+  border-radius: 22px;
+  font-size: 16px;
+}
+
+.in-edu-card .level-btn span {
+  font-size: 13px;
+}
+
+.quiz-note {
+  color: #7a6655;
+  text-align: center;
+  margin: 8px 0;
+}
+
+
+/* ===== 衛教闖關入口按鈕 ===== */
+
+.challenge-entry-btn {
+  width: 78%;
+  margin: 10px auto 0;
+  min-height: 62px;
+  border: none;
+  border-radius: 24px;
+  background: #8f7664;
+  color: #ffffff;
+  font-size: 18px;
+  font-weight: bold;
+  cursor: pointer;
+  display: block;
+  box-shadow: 0 10px 22px rgba(105, 80, 50, 0.18);
+  transition: 0.25s ease;
+}
+
+.challenge-entry-btn span {
+  display: block;
+  font-size: 13px;
+  margin-top: 5px;
+  opacity: 0.9;
+}
+
+.challenge-entry-btn:hover {
+  transform: translateY(-3px);
+  background: #7b6251;
+}
+
+/* ===== 衛教闖關選單頁 ===== */
+
+.quiz-menu-card {
+  max-width: 680px;
+  margin: 40px auto;
+  background: rgba(255, 255, 255, 0.94);
+  border-radius: 30px;
+  padding: 42px 46px;
+  text-align: center;
+  box-shadow: 0 16px 38px rgba(0, 0, 0, 0.12);
+  border: 1px solid rgba(185, 155, 117, 0.28);
+}
+
+.quiz-menu-card h2 {
+  font-size: 34px;
+  color: #3f362f;
+  margin-bottom: 14px;
+}
+
+.quiz-menu-card p {
+  color: #7a6b60;
+  font-size: 17px;
+  line-height: 1.8;
+  margin-bottom: 30px;
+}
+
+.quiz-menu-buttons {
+  display: grid;
+  gap: 18px;
+  margin-bottom: 28px;
+}
+
+.quiz-menu-buttons button {
+  border: none;
+  border-radius: 24px;
+  padding: 18px 22px;
+  background: #b99b75;
+  color: #ffffff;
+  font-size: 20px;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 10px 22px rgba(105, 80, 50, 0.16);
+  transition: 0.25s ease;
+}
+
+.quiz-menu-buttons button:nth-child(2) {
+  background: #a88966;
+}
+
+.quiz-menu-buttons button:nth-child(3) {
+  background: #8f7664;
+}
+
+.quiz-menu-buttons button span {
+  display: block;
+  margin-top: 6px;
+  font-size: 14px;
+  opacity: 0.9;
+}
+
+.quiz-menu-buttons button:hover {
+  transform: translateY(-3px);
+  filter: brightness(0.96);
+}
+
+#home-page .card {
+  height: auto !important;
+  overflow: visible !important;
+}
+
+.home-main-actions {
+  display: grid;
+  gap: 18px;
+  margin-top: 28px;
+}
+
+.edu-entry-btn,
+.challenge-entry-btn {
+  width: 82%;
+  margin: 0 auto;
+  min-height: 72px;
+  border: none;
+  border-radius: 24px;
+  color: white;
+  font-size: 18px;
+  font-weight: bold;
+  cursor: pointer;
+  display: block;
+  box-shadow: 0 10px 22px rgba(105, 80, 50, 0.18);
+  transition: 0.25s ease;
+}
+
+.edu-entry-btn {
+  background: #b99b75;
+}
+
+.challenge-entry-btn {
+  background: #8f7664;
+}
+
+.edu-entry-btn span,
+.challenge-entry-btn span {
+  display: block;
+  font-size: 13px;
+  margin-top: 6px;
+  opacity: 0.9;
+}
+
+.edu-entry-btn:hover,
+.challenge-entry-btn:hover {
+  transform: translateY(-3px);
+  filter: brightness(0.96);
+}
+
+.edu-menu-buttons {
+  display: grid;
+  gap: 18px;
+  margin-bottom: 28px;
+}
+
+.edu-menu-buttons button {
+  border: none;
+  border-radius: 24px;
+  padding: 18px 22px;
+  background: #b99b75;
+  color: white;
+  font-size: 20px;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 10px 22px rgba(105, 80, 50, 0.16);
+  transition: 0.25s ease;
+}
+
+.edu-menu-buttons button:nth-child(2) {
+  background: #c2a57a;
+}
+
+.edu-menu-buttons button:nth-child(3) {
+  background: #a88966;
+}
+
+.edu-menu-buttons button:nth-child(4) {
+  background: #8f7664;
+}
+
+.edu-menu-buttons button span {
+  display: block;
+  margin-top: 6px;
+  font-size: 14px;
+  opacity: 0.9;
+}
+
+.edu-menu-buttons button:hover {
+  transform: translateY(-3px);
+  filter: brightness(0.96);
+}
+
+
+.edu-after-actions {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  margin: 34px 0 20px;
+  flex-wrap: wrap;
+}
+
+.edu-after-actions button {
+  border: none;
+  border-radius: 22px;
+  padding: 14px 24px;
+  background: #8f7664;
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.edu-after-actions button:first-child {
+  background: #b99b75;
+}
+
+/* ===== 首頁四張卡置中版 ===== */
+
+#home-page {
+  width: 100%;
+  padding: 60px 40px 90px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.card-container {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(240px, 1fr));
+  gap: 28px;
+  justify-content: center;
+  align-items: stretch;
+}
+
+.card {
+  width: 100%;
+  min-height: 560px;
+  box-sizing: border-box;
+  overflow: visible;
+}
+
+/* ===== 衛教首頁兩顆大按鈕 ===== */
+
+.home-main-actions {
+  display: grid;
+  gap: 28px;
+  margin-top: 60px;
+  justify-items: center;
+}
+
+.edu-entry-btn,
+.challenge-entry-btn {
+  width: 86%;
+  min-height: 125px;
+  padding: 20px 18px;
+  border: none;
+  border-radius: 28px;
+  color: #ffffff;
+  font-size: 24px;
+  font-weight: 800;
+  line-height: 1.35;
+  cursor: pointer;
+  box-shadow: 0 14px 30px rgba(105, 80, 50, 0.2);
+  transition: 0.25s ease;
+}
+
+.edu-entry-btn {
+  background: #b99b75;
+}
+
+.challenge-entry-btn {
+  background: #8f7664;
+}
+
+.edu-entry-btn span,
+.challenge-entry-btn span {
+  display: block;
+  font-size: 17px;
+  font-weight: 500;
+  margin-top: 10px;
+  opacity: 0.95;
+}
+
+.edu-entry-btn:hover,
+.challenge-entry-btn:hover {
+  transform: translateY(-4px);
+  filter: brightness(0.96);
+}
+
+/* ===== SOS 圖片 ===== */
+
+.ambulance-img {
+  display: block;
+  width: 78%;
+  max-width: 240px;
+  margin: 38px auto 0;
+  border-radius: 18px;
+}
+
+/* ===== 衛教主題選單頁 ===== */
+
+.edu-menu-buttons {
+  display: grid;
+  gap: 18px;
+  margin-bottom: 28px;
+}
+
+.edu-menu-buttons button {
+  border: none;
+  border-radius: 24px;
+  padding: 18px 22px;
+  background: #b99b75;
+  color: white;
+  font-size: 20px;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 10px 22px rgba(105, 80, 50, 0.16);
+  transition: 0.25s ease;
+}
+
+.edu-menu-buttons button:nth-child(2) {
+  background: #c2a57a;
+}
+
+.edu-menu-buttons button:nth-child(3) {
+  background: #a88966;
+}
+
+.edu-menu-buttons button:nth-child(4) {
+  background: #8f7664;
+}
+
+.edu-menu-buttons button span {
+  display: block;
+  margin-top: 6px;
+  font-size: 14px;
+  opacity: 0.9;
+}
+
+.edu-menu-buttons button:hover {
+  transform: translateY(-3px);
+  filter: brightness(0.96);
+}
+
+/* ===== 小螢幕自動換行 ===== */
+
+@media (max-width: 1200px) {
+  .card-container {
+    max-width: 760px;
+    grid-template-columns: repeat(2, minmax(260px, 1fr));
+  }
+}
+
+@media (max-width: 700px) {
+  #home-page {
+    padding: 36px 18px 70px;
+  }
+
+  .card-container {
+    max-width: 360px;
+    grid-template-columns: 1fr;
+  }
+
+  .edu-entry-btn,
+  .challenge-entry-btn {
+    min-height: 95px;
+    font-size: 20px;
+  }
+}
+
+
+
+.edu-after-actions {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  margin: 34px 0 20px;
+  flex-wrap: wrap;
+}
+
+.edu-after-actions button {
+  border: none;
+  border-radius: 22px;
+  padding: 14px 24px;
+  background: #8f7664;
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.edu-after-actions button:first-child {
+  background: #b99b75;
+}
+
+/* ===== 最終首頁置中修正版 ===== */
+
+#home-page {
+  width: 100%;
+  padding: 60px 40px 90px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.card-container {
+  width: 100%;
+  max-width: 1260px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(4, 280px);
+  gap: 28px;
+  justify-content: center;
+  align-items: stretch;
+}
+
+.card {
+  width: 280px;
+  min-height: 560px;
+  box-sizing: border-box;
+  overflow: visible;
+}
+
+.home-main-actions {
+  display: grid;
+  gap: 28px;
+  margin-top: 62px;
+  justify-items: center;
+}
+
+.edu-entry-btn,
+.challenge-entry-btn {
+  width: 88%;
+  min-height: 122px;
+  padding: 20px 18px;
+  border: none;
+  border-radius: 28px;
+  color: #ffffff;
+  font-size: 24px;
+  font-weight: 800;
+  line-height: 1.35;
+  cursor: pointer;
+  box-shadow: 0 14px 30px rgba(105, 80, 50, 0.2);
+  transition: 0.25s ease;
+}
+
+.edu-entry-btn {
+  background: #b99b75;
+}
+
+.challenge-entry-btn {
+  background: #8f7664;
+}
+
+.edu-entry-btn span,
+.challenge-entry-btn span {
+  display: block;
+  font-size: 17px;
+  font-weight: 500;
+  margin-top: 10px;
+  opacity: 0.95;
+}
+
+.edu-entry-btn:hover,
+.challenge-entry-btn:hover {
+  transform: translateY(-4px);
+  filter: brightness(0.96);
+}
+
+.ambulance-img {
+  display: block;
+  width: 78%;
+  max-width: 230px;
+  margin: 38px auto 0;
+  border-radius: 18px;
+}
+
+@media (max-width: 1200px) {
+  .card-container {
+    grid-template-columns: repeat(2, 280px);
+  }
+}
+
+@media (max-width: 700px) {
+  #home-page {
+    padding: 36px 18px 70px;
+  }
+
+  .card-container {
+    grid-template-columns: 280px;
+  }
+
+  .edu-entry-btn,
+  .challenge-entry-btn {
+    min-height: 95px;
+    font-size: 20px;
+  }
+}
+
+/* ===== 最終修正：首頁置中 + 按鈕可點擊 ===== */
+
+#home-page {
+  width: 100% !important;
+  min-height: calc(100vh - 170px) !important;
+  padding: 60px 40px 90px !important;
+  display: flex !important;
+  justify-content: center !important;
+  align-items: flex-start !important;
+  transform: none !important;
+  transform-origin: initial !important;
+}
+
+#home-page .card-container {
+  width: 100% !important;
+  max-width: 1280px !important;
+  margin: 0 auto !important;
+  padding: 0 !important;
+
+  display: grid !important;
+  grid-template-columns: repeat(4, 280px) !important;
+  gap: 28px !important;
+  justify-content: center !important;
+  align-items: stretch !important;
+}
+
+#home-page .card {
+  width: 280px !important;
+  min-height: 560px !important;
+  height: auto !important;
+  overflow: visible !important;
+  box-sizing: border-box !important;
+  position: relative !important;
+  z-index: 1 !important;
+}
+
+.home-main-actions {
+  display: grid !important;
+  gap: 28px !important;
+  margin-top: 60px !important;
+  justify-items: center !important;
+}
+
+.edu-entry-btn,
+.challenge-entry-btn {
+  width: 86% !important;
+  min-height: 120px !important;
+  padding: 20px 18px !important;
+  border: none !important;
+  border-radius: 28px !important;
+  color: #ffffff !important;
+  font-size: 24px !important;
+  font-weight: 800 !important;
+  line-height: 1.35 !important;
+  cursor: pointer !important;
+  display: block !important;
+  position: relative !important;
+  z-index: 5 !important;
+  pointer-events: auto !important;
+  box-shadow: 0 14px 30px rgba(105, 80, 50, 0.2) !important;
+  transition: 0.25s ease !important;
+}
+
+.edu-entry-btn {
+  background: #b99b75 !important;
+}
+
+.challenge-entry-btn {
+  background: #8f7664 !important;
+}
+
+.edu-entry-btn span,
+.challenge-entry-btn span {
+  display: block !important;
+  font-size: 17px !important;
+  font-weight: 500 !important;
+  margin-top: 10px !important;
+  opacity: 0.95 !important;
+}
+
+.edu-entry-btn:hover,
+.challenge-entry-btn:hover {
+  transform: translateY(-4px) !important;
+  filter: brightness(0.96) !important;
+}
+
+.ambulance-img {
+  display: block !important;
+  width: 78% !important;
+  max-width: 230px !important;
+  margin: 38px auto 0 !important;
+  border-radius: 18px !important;
+}
+
+/* 防止隱藏彈窗擋住按鈕 */
+.hidden {
+  display: none !important;
+}
+
+.mood-popup.hidden,
+.emergency-popup.hidden {
+  display: none !important;
+  pointer-events: none !important;
+}
+
+/* 小螢幕 */
+@media (max-width: 1200px) {
+  #home-page .card-container {
+    grid-template-columns: repeat(2, 280px) !important;
+  }
+}
+
+@media (max-width: 700px) {
+  #home-page {
+    padding: 36px 18px 70px !important;
+  }
+
+  #home-page .card-container {
+    grid-template-columns: 280px !important;
+  }
+
+  .edu-entry-btn,
+  .challenge-entry-btn {
+    min-height: 95px !important;
+    font-size: 20px !important;
+  }
+}
+
+.page.hidden,
+#home-page.hidden,
+#record-page.hidden,
+#ai-page.hidden,
+#report-page.hidden,
+#edu-menu-page.hidden,
+#edu-page.hidden,
+#chart-page.hidden,
+#quiz-menu-page.hidden,
+#quiz-page.hidden {
+  display: none !important;
+}
+
+/* ===== 首頁縮小版 ===== */
+
+#home-page {
+  padding: 45px 30px 70px !important;
+}
+
+#home-page .card-container {
+  max-width: 1120px !important;
+  grid-template-columns: repeat(4, 245px) !important;
+  gap: 24px !important;
+}
+
+#home-page .card {
+  width: 265px !important;
+  min-height: 380px !important;
+  padding: 28px 24px !important;
+}
+
+#home-page .card h2 {
+  font-size: 27px !important;
+}
+
+#home-page .card p {
+  font-size: 15px !important;
+}
+
+.edu-entry-btn,
+.challenge-entry-btn {
+  width: 82% !important;
+  min-height: 78px !important;
+  font-size: 18px !important;
+  border-radius: 22px !important;
+}
+
+.edu-entry-btn span,
+.challenge-entry-btn span {
+  font-size: 14px !important;
+}
+
+.home-main-actions {
+  margin-top: 42px !important;
+  gap: 22px !important;
+}
+
+.ambulance-img {
+  width: 70% !important;
+  max-width: 190px !important;
+  margin-top: 28px !important;
+}
+
+.edu-entry-btn,
+.challenge-entry-btn {
+  white-space: nowrap !important;
+  width: 86% !important;
+  min-height: 76px !important;
+  font-size: 18px !important;
+  line-height: 1.2 !important;
+}
+
+.edu-entry-btn span,
+.challenge-entry-btn span {
+  white-space: nowrap !important;
+  font-size: 13px !important;
+}
+
+/* ===== 學習進度與積分 ===== */
+
+.learning-progress-card {
+  width: 88%;
+  margin: 18px auto 0;
+  padding: 14px 16px;
+  border-radius: 22px;
+  background: rgba(255, 250, 242, 0.92);
+  border: 1px solid rgba(185, 155, 117, 0.45);
+  box-shadow: 0 8px 20px rgba(105, 80, 50, 0.08);
+  text-align: center;
+}
+
+.learning-progress-card h3 {
+  margin: 0 0 8px;
+  color: #3f362f;
+  font-size: 18px;
+}
+
+.learning-progress-card p {
+  margin: 6px 0 10px;
+  color: #4a4037;
+  font-size: 14px;
+}
+
+.progress-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 8px 0 12px;
+}
+
+.progress-bar {
+  flex: 1;
+  height: 12px;
+  background: #e7d9c8;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+#learning-progress-fill {
+  width: 0%;
+  height: 100%;
+  background: linear-gradient(135deg, #b99b75, #8f7664);
+  border-radius: 999px;
+  transition: 0.3s ease;
+}
+
+#learning-percent {
+  font-size: 14px;
+  color: #3f362f;
+  min-width: 38px;
+  text-align: right;
+}
+
+.learning-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin: 10px 0;
+}
+
+.learning-stats div {
+  background: #fff8ef;
+  border: 1px solid rgba(185, 155, 117, 0.28);
+  border-radius: 14px;
+  padding: 9px 6px;
+}
+
+.learning-stats span {
+  display: block;
+  font-size: 12px;
+  color: #7a6b60;
+  margin-bottom: 4px;
+}
+
+.learning-stats strong {
+  color: #3f362f;
+  font-size: 14px;
+}
+
+/* ===== 首頁尺寸平衡版：不要太小 ===== */
+
+#home-page {
+  padding: 48px 36px 70px !important;
+}
+
+#home-page .card-container {
+  max-width: 1220px !important;
+  grid-template-columns: repeat(4, 270px) !important;
+  gap: 26px !important;
+}
+
+#home-page .card {
+  width: 270px !important;
+  min-height: 520px !important;
+  padding: 30px 26px !important;
+}
+
+#home-page .card h2 {
+  font-size: 29px !important;
+  margin-bottom: 14px !important;
+}
+
+#home-page .card p {
+  font-size: 16px !important;
+}
+
+/* 衛教兩顆按鈕不要太小 */
+.edu-entry-btn,
+.challenge-entry-btn {
+  width: 88% !important;
+  min-height: 82px !important;
+  padding: 14px 16px !important;
+  font-size: 19px !important;
+  line-height: 1.25 !important;
+  white-space: nowrap !important;
+}
+
+.edu-entry-btn span,
+.challenge-entry-btn span {
+  font-size: 13px !important;
+  margin-top: 6px !important;
+  white-space: nowrap !important;
+}
+
+.home-main-actions {
+  margin-top: 30px !important;
+  gap: 18px !important;
+}
+
+/* 學習進度卡不要壓太小 */
+.learning-progress-card {
+  width: 92% !important;
+  margin: 22px auto 0 !important;
+  padding: 15px 14px !important;
+}
+
+.learning-progress-card h3 {
+  font-size: 18px !important;
+  margin-bottom: 8px !important;
+}
+
+.learning-progress-card p {
+  font-size: 14px !important;
+}
+
+.learning-stats strong {
+  font-size: 14px !important;
+}
+
+.badge-btn {
+  font-size: 14px !important;
+  padding: 9px 18px !important;
+}
+
+/* SOS 圖片適中 */
+.ambulance-img {
+  max-width: 185px !important;
+  margin-top: 26px !important;
+}
+
+/* ===== 衛教卡片上下分區 ===== */
+
+.edu-card-home {
+  display: flex !important;
+  flex-direction: column !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+}
+
+.edu-card-top {
+  flex: 1;
+  padding: 30px 24px 22px;
+  text-align: center;
+}
+
+.edu-card-bottom {
+  border-top: 2px solid rgba(185, 155, 117, 0.35);
+  padding: 18px 18px 24px;
+  background: rgba(255, 250, 242, 0.55);
+}
+
+
+  .edu-card-bottom .learning-progress-card {
+  width: 100% !important;
+  margin: 0 auto !important;
+  box-shadow: none !important;
+  background: transparent !important;
+  border: none !important;
+  padding: 0 !important;
+}
+
+
+/* ===== 首頁整體縮小版 ===== */
+
+#home-page {
+  padding: 36px 24px 55px !important;
+}
+
+#home-page .card-container {
+  max-width: 1080px !important;
+  grid-template-columns: repeat(4, 235px) !important;
+  gap: 22px !important;
+}
+
+#home-page .card {
+  width: 235px !important;
+  min-height: 440px !important;
+  padding: 24px 20px !important;
+}
+
+#home-page .card h2 {
+  font-size: 26px !important;
+  margin-bottom: 10px !important;
+}
+
+#home-page .card p {
+  font-size: 14px !important;
+  line-height: 1.5 !important;
+}
+
+/* 每日紀錄、AI、SOS 按鈕一起縮小 */
+#home-page button {
+  font-size: 14px !important;
+  padding: 10px 14px !important;
+}
+
+/* 衛教卡片上半部 */
+.edu-card-top {
+  padding: 24px 18px 16px !important;
+}
+
+.home-main-actions {
+  margin-top: 24px !important;
+  gap: 14px !important;
+}
+
+.edu-entry-btn,
+.challenge-entry-btn {
+  width: 84% !important;
+  min-height: 68px !important;
+  font-size: 17px !important;
+  border-radius: 20px !important;
+  padding: 10px 12px !important;
+  white-space: nowrap !important;
+}
+
+.edu-entry-btn span,
+.challenge-entry-btn span {
+  font-size: 12px !important;
+  margin-top: 4px !important;
+  white-space: nowrap !important;
+}
+
+/* 衛教卡片下半部 */
+.edu-card-bottom {
+  padding: 14px 14px 18px !important;
+}
+
+.learning-progress-card h3 {
+  font-size: 16px !important;
+}
+
+.learning-progress-card p {
+  font-size: 13px !important;
+}
+
+.learning-stats strong {
+  font-size: 12px !important;
+}
+
+.badge-btn {
+  font-size: 12px !important;
+  padding: 8px 14px !important;
+}
+
+/* AI 圓圈縮小 */
+.score-circle {
+  width: 120px !important;
+  height: 120px !important;
+}
+
+/* SOS 圖片縮小 */
+.ambulance-img {
+  max-width: 150px !important;
+  margin-top: 20px !important;
+}
+
+/* 標題區稍微縮小 */
+header {
+  padding: 30px 20px 38px !important;
+}
+
+header h1 {
+  font-size: 38px !important;
+}
+
+header p {
+  font-size: 17px !important;
+}
+
+/* ===== 首頁衛教卡：只留知識入口 ===== */
+
+.edu-card-top {
+  flex: 0.75 !important;
+  padding: 28px 20px 14px !important;
+}
+
+.edu-card-bottom {
+  padding: 14px 16px 18px !important;
+}
+
+.home-main-actions {
+  margin-top: 34px !important;
+  gap: 0 !important;
+}
+
+.edu-entry-btn {
+  width: 86% !important;
+  min-height: 82px !important;
+  padding: 14px 16px !important;
+  font-size: 19px !important;
+  border-radius: 22px !important;
+  white-space: nowrap !important;
+}
+
+.edu-entry-btn span {
+  font-size: 13px !important;
+  margin-top: 5px !important;
+  white-space: nowrap !important;
+}
+
+/* 不在首頁顯示闖關按鈕時，避免舊樣式干擾 */
+.challenge-entry-btn {
+  display: none !important;
+}
+
+.learning-progress-card {
+  width: 100% !important;
+  margin: 0 auto !important;
+  padding: 0 !important;
+  box-shadow: none !important;
+  background: transparent !important;
+  border: none !important;
+}
+/* ===== 縮小衛教卡上方空白 ===== */
+
+.edu-card-top {
+  padding-top: 10px !important;
+}
+
+#home-page .card h2 {
+  margin-top: 0 !important;
+  margin-bottom: 8px !important;
+}
+
+#home-page .card p {
+  margin-top: 4px !important;
+}
+
+/* ===== 首頁卡片加寬、減少上方空白 ===== */
+
+#home-page .card-container {
+  max-width: 1280px !important;
+  grid-template-columns: repeat(4, 285px) !important;
+  gap: 26px !important;
+}
+
+#home-page .card {
+  width: 285px !important;
+  min-height: 520px !important;
+  padding: 26px 24px !important;
+}
+
+/* 衛教卡片上半部不要太空 */
+.edu-card-home .edu-card-top {
+  padding: 18px 22px 14px !important;
+  flex: 0.65 !important;
+}
+
+.edu-card-home h2 {
+  margin-top: 0 !important;
+  margin-bottom: 8px !important;
+  white-space: nowrap !important;
+}
+
+.edu-card-home p {
+  margin-top: 4px !important;
+  margin-bottom: 12px !important;
+  white-space: nowrap !important;
+}
+
+/* 衛教知識按鈕加寬 */
+.edu-entry-btn {
+  width: 90% !important;
+  min-height: 74px !important;
+  font-size: 18px !important;
+  padding: 12px 16px !important;
+  white-space: nowrap !important;
+}
+
+.edu-entry-btn span {
+  white-space: nowrap !important;
+  font-size: 13px !important;
+}
+
+.home-main-actions {
+  margin-top: 22px !important;
+}
+
+/* ===== 只調整首頁的衛教內容卡 ===== */
+
+.edu-card-home {
+  width: 300px !important;
+  min-height: 500px !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+}
+
+.edu-card-home .edu-card-top {
+  padding: 14px 22px 12px !important;
+}
+
+.edu-card-home h2 {
+  margin-top: 0 !important;
+  margin-bottom: 8px !important;
+  font-size: 28px !important;
+  white-space: nowrap !important;
+}
+
+.edu-card-home p {
+  margin-top: 4px !important;
+  margin-bottom: 10px !important;
+  font-size: 15px !important;
+  white-space: nowrap !important;
+}
+
+.edu-card-home .home-main-actions {
+  margin-top: 20px !important;
+}
+
+.edu-card-home .edu-entry-btn {
+  width: 92% !important;
+  min-height: 72px !important;
+  font-size: 18px !important;
+  padding: 12px 16px !important;
+}
+
+.edu-card-home .edu-entry-btn span {
+  font-size: 13px !important;
+}
+
+.edu-card-home .edu-card-bottom {
+  padding: 14px 16px 18px !important;
+}
+
+/* ===== 整個首頁版面縮小 ===== */
+
+#home-page .card-container {
+  transform: scale(0.9) !important;
+  transform-origin: top center !important;
+}
+
+#home-page {
+  padding-top: 35px !important;
+  padding-bottom: 20px !important;
+}
+
+/* ===== 讓衛教內容標題與其他卡片對齊 ===== */
+
+.edu-card-home .edu-card-top {
+  padding-top: 0 !important;
+}
+
+.edu-card-home h2 {
+  margin-top: 0 !important;
+  transform: translateY(-6px);
+}
+
+.edu-card-home > .edu-card-top > p {
+  transform: translateY(-6px);
+}
+
+/* ===== 積分說明按鈕 ===== */
+
+.point-info-btn {
+  margin-top: 8px;
+  padding: 8px 16px;
+  border: none;
+  border-radius: 18px;
+  background: #c2a57a;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 6px 14px rgba(105, 80, 50, 0.12);
+}
+
+.point-info-btn:hover {
+  filter: brightness(0.95);
+}
+
+/* ===== 積分說明彈窗 ===== */
+
+.point-info-box {
+  position: relative;
+  max-width: 620px;
+  padding: 38px 46px;
+  text-align: center;
+}
+
+.point-info-box h3 {
+  font-size: 26px;
+  color: #3f362f;
+  margin-bottom: 18px;
+}
+
+.point-info-box p {
+  color: #6f6258;
+  font-size: 17px;
+  line-height: 1.8;
+}
+
+.point-rules {
+  background: #fff8ef;
+  border: 1px dashed rgba(185, 155, 117, 0.55);
+  border-radius: 20px;
+  padding: 18px 24px;
+  margin: 20px 0;
+  text-align: left;
+}
+
+.point-rules p {
+  margin: 9px 0;
+  font-size: 16px;
+}
+
+.point-rules strong {
+  color: #8f7664;
+}
+
+.point-note {
+  font-size: 15px !important;
+  color: #8a7665 !important;
+}
+
+.point-main-close {
+  margin-top: 12px;
+  padding: 12px 34px;
+  border: none;
+  border-radius: 18px;
+  background: #8f7664;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.point-close-btn {
+  position: absolute;
+  top: 18px;
+  right: 22px;
+  border: none;
+  background: transparent;
+  color: #6f6258;
+  font-size: 28px;
+  cursor: pointer;
+}
+
+/* ===== 每日提醒與連續紀錄 ===== */
+
+.daily-tip-box {
+  width: 88%;
+  margin: 18px auto 0;
+  padding: 14px 16px;
+  border-radius: 18px;
+  background: #fff8ef;
+  border: 1px solid rgba(185, 155, 117, 0.35);
+  text-align: left;
+}
+
+.daily-tip-box h3 {
+  margin: 0 0 8px;
+  color: #3f362f;
+  font-size: 16px;
+}
+
+.daily-tip-box p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.7;
+  color: #6f6258;
+}
+
+.streak-box {
+  width: 88%;
+  margin: 14px auto 0;
+  padding: 12px;
+  border-radius: 18px;
+  background: #f4eadc;
+  border: 1px solid rgba(185, 155, 117, 0.28);
+  color: #4a4037;
+  font-size: 15px;
+  font-weight: bold;
+  text-align: center;
+}
+
+/* ===== 修正每日紀錄卡被裁切 ===== */
+
+#home-page .card {
+  min-height: 560px !important;
+  height: auto !important;
+  overflow: visible !important;
+}
+
+#home-page .card:first-child {
+  min-height: 610px !important;
+  padding-bottom: 28px !important;
+}
+
+.daily-tip-box {
+  margin-top: 16px !important;
+  padding: 12px 14px !important;
+}
+
+.streak-box {
+  margin-top: 12px !important;
+  padding: 11px 12px !important;
+}
+
+/* ===== 修正每日紀錄底部被裁切 ===== */
+
+#home-page .card:first-child {
+  min-height: 660px !important;
+  height: auto !important;
+  overflow: visible !important;
+  padding-bottom: 34px !important;
+}
+
+.daily-tip-box {
+  width: 86% !important;
+  margin-top: 14px !important;
+  padding: 10px 12px !important;
+}
+
+.daily-tip-box h3 {
+  font-size: 14px !important;
+  margin-bottom: 5px !important;
+}
+
+.daily-tip-box p {
+  font-size: 12px !important;
+  line-height: 1.45 !important;
+}
+
+.streak-box {
+  width: 86% !important;
+  margin-top: 10px !important;
+  padding: 10px 12px !important;
+  font-size: 13px !important;
+}
+
+/* ===== 首頁整體縮小，不裁切 ===== */
+
+#home-page {
+  padding-top: 28px !important;
+  padding-bottom: 30px !important;
+  min-height: auto !important;
+}
+
+#home-page .card-container {
+  transform: scale(0.86) !important;
+  transform-origin: top center !important;
+  margin-bottom: -90px !important;
+}
+
+/* 避免縮小後頁面仍保留太多高度 */
+#home-page {
+  overflow: visible !important;
+}
+
+/* ===== 拿掉首頁下方多餘空白 ===== */
+
+#home-page {
+  min-height: auto !important;
+  height: auto !important;
+  padding-bottom: 0 !important;
+  margin-bottom: 0 !important;
+}
+
+#home-page .card-container {
+  margin-bottom: 0 !important;
+}
+
+body {
+  min-height: auto !important;
+}
+
+/* ===== 修正首頁縮小後下方空白 ===== */
+
+#home-page {
+  padding-bottom: 0 !important;
+  margin-bottom: 0 !important;
+  min-height: 0 !important;
+  height: 540px !important;
+  overflow: visible !important;
+}
+
+#home-page .card-container {
+  transform: scale(0.86) !important;
+  transform-origin: top center !important;
+  margin-bottom: -120px !important;
+}
+
+/* ===== 首頁卡片加寬 ===== */
+
+#home-page .card-container {
+  grid-template-columns: repeat(4, 300px) !important;
+  max-width: 1450px !important;
+  gap: 28px !important;
+}
+
+#home-page .card {
+  width: 320px !important;
+}
+
+.sos-tip-box {
+  width: 88%;
+  margin: 20px auto 0;
+  padding: 12px 14px;
+  border-radius: 18px;
+  background: #fff8ef;
+  border: 1px solid rgba(185, 155, 117, 0.35);
+  text-align: left;
+}
+
+.sos-tip-box h3 {
+  margin: 0 0 8px;
+  font-size: 15px;
+  color: #3f362f;
+  text-align: center;
+}
+
+.sos-tip-box p {
+  margin: 4px 0;
+  font-size: 12px;
+  line-height: 1.45;
+  color: #6f6258;
+}
+
+/* ===== SOS 卡片微調 ===== */
+
+.sos-tip-box {
+  width: 86% !important;
+  margin: 16px auto 0 !important;
+  padding: 10px 12px !important;
+}
+
+.sos-tip-box h3 {
+  font-size: 14px !important;
+  margin-bottom: 6px !important;
+}
+
+.sos-tip-box p {
+  font-size: 12px !important;
+  line-height: 1.45 !important;
+  margin: 3px 0 !important;
+}
+
+.ambulance-img {
+  margin-top: 18px !important;
+  max-width: 145px !important;
+}
+
+
+/* ===== 修正首頁底部被裁切 ===== */
+
+#home-page {
+  height: auto !important;
+  min-height: auto !important;
+  overflow: visible !important;
+  padding-bottom: 60px !important;
+}
+
+#home-page .card-container {
+  margin-bottom: 0 !important;
+}
+
+/* 讓 SOS 卡片有足夠高度 */
+#home-page .sos-card {
+  min-height: 620px !important;
+  overflow: visible !important;
+  padding-bottom: 28px !important;
+}
+
+.ambulance-img {
+  margin-top: 16px !important;
+  max-width: 145px !important;
+}
+
+
+/* ===== 首頁最終整理版：不裁切、不留大空白、不用縮放 ===== */
+
+#home-page {
+  width: 100% !important;
+  height: auto !important;
+  min-height: auto !important;
+  padding: 42px 30px 70px !important;
+  margin: 0 !important;
+  display: flex !important;
+  justify-content: center !important;
+  align-items: flex-start !important;
+  overflow: visible !important;
+  transform: none !important;
+}
+
+#home-page .card-container {
+  width: 100% !important;
+  max-width: 1320px !important;
+  margin: 0 auto !important;
+  padding: 0 !important;
+  display: grid !important;
+  grid-template-columns: repeat(4, 300px) !important;
+  gap: 28px !important;
+  justify-content: center !important;
+  align-items: start !important;
+  transform: none !important;
+  margin-bottom: 0 !important;
+}
+
+#home-page .card {
+  width: 300px !important;
+  min-height: 560px !important;
+  height: auto !important;
+  padding: 28px 24px !important;
+  box-sizing: border-box !important;
+  overflow: visible !important;
+}
+
+/* 每日紀錄內容比較多，單獨加高 */
+#home-page .card:first-child {
+  min-height: 610px !important;
+}
+
+/* SOS 內容比較多，單獨加高 */
+#home-page .sos-card {
+  min-height: 610px !important;
+  padding-bottom: 28px !important;
+}
+
+/* 衛教卡 */
+.edu-card-home {
+  min-height: 610px !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+}
+
+.edu-card-home .edu-card-top {
+  padding: 20px 22px 12px !important;
+}
+
+.edu-card-home .edu-card-bottom {
+  padding: 16px 18px 20px !important;
+}
+
+/* 今日提醒與連續紀錄縮短 */
+.daily-tip-box {
+  width: 86% !important;
+  margin-top: 14px !important;
+  padding: 10px 12px !important;
+}
+
+.daily-tip-box h3 {
+  font-size: 14px !important;
+  margin-bottom: 5px !important;
+}
+
+.daily-tip-box p {
+  font-size: 12px !important;
+  line-height: 1.45 !important;
+}
+
+.streak-box {
+  width: 86% !important;
+  margin-top: 10px !important;
+  padding: 10px 12px !important;
+  font-size: 13px !important;
+}
+
+/* SOS 提醒區縮短 */
+.sos-tip-box {
+  width: 86% !important;
+  margin: 16px auto 0 !important;
+  padding: 10px 12px !important;
+}
+
+.sos-tip-box h3 {
+  font-size: 14px !important;
+  margin-bottom: 6px !important;
+}
+
+.sos-tip-box p {
+  font-size: 12px !important;
+  line-height: 1.45 !important;
+  margin: 3px 0 !important;
+}
+
+.ambulance-img {
+  display: block !important;
+  max-width: 145px !important;
+  margin: 16px auto 0 !important;
+  border-radius: 18px !important;
+}
+
+/* 小螢幕自動換行 */
+@media (max-width: 1300px) {
+  #home-page .card-container {
+    grid-template-columns: repeat(2, 300px) !important;
+  }
+}
+
+@media (max-width: 700px) {
+  #home-page .card-container {
+    grid-template-columns: 300px !important;
+  }
+}
+
+/* ===== 首頁卡片收合高度 ===== */
+
+#home-page .card {
+  min-height: 520px !important;
+  height: auto !important;
+  padding-bottom: 24px !important;
+}
+
+#home-page .card:first-child {
+  min-height: 520px !important;
+}
+
+#home-page .sos-card {
+  min-height: 520px !important;
+}
+
+.edu-card-home {
+  min-height: 520px !important;
+}
+
+/* 內容往上集中一點 */
+#home-page .card h2 {
+  margin-bottom: 10px !important;
+}
+
+#home-page .card > p,
+.edu-card-home .edu-card-top > p {
+  margin-bottom: 18px !important;
+}
+
+/* SOS 區塊不要撐太開 */
+.sos-tip-box {
+  margin-top: 14px !important;
+}
+
+.ambulance-img {
+  display:
+  
+  
+  none !important;
+}
+
+
+/* ===== 首頁卡片再縮短 ===== */
+
+#home-page .card {
+  min-height: 470px !important;
+  padding-top: 24px !important;
+  padding-bottom: 22px !important;
+}
+
+#home-page .card:first-child {
+  min-height: 470px !important;
+}
+
+.edu-card-home {
+  min-height: 470px !important;
+}
+
+#home-page .sos-card {
+  min-height: 470px !important;
+}
+
+/* 每日紀錄區再緊湊一點 */
+.streak-box {
+  margin-top: 14px !important;
+}
+
+/* SOS 提醒區再緊湊 */
+.sos-tip-box {
+  margin-top: 18px !important;
+  padding: 12px 14px !important;
+}
+
+
+/* ===== 首頁四張卡片等高 ===== */
+
+#home-page .card-container {
+  align-items: stretch !important;
+}
+
+#home-page .card {
+  min-height: 520px !important;
+  height: 520px !important;
+  display: flex !important;
+  flex-direction: column !important;
+}
+
+.edu-card-home,
+#home-page .sos-card,
+#home-page .card:first-child,
+#home-page .card:nth-child(2) {
+  height: 520px !important;
+  min-height: 520px !important;
+}
